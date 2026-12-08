@@ -1,0 +1,28 @@
+# Exemplo Blub: classificar espécies de flores (dataset Iris)
+dataset iris from "iris.csv" {
+  target: species
+  task: classification
+}
+
+preprocess {
+  fill_missing numeric with mean
+  normalize numeric
+  split train 0.8 test 0.2 seed 42
+}
+
+model rf = random_forest {
+  trees: 100
+  max_depth: 5
+}
+
+model vizinhos = knn {
+  k: 5
+}
+
+train rf
+train vizinhos
+evaluate rf with accuracy, f1
+evaluate vizinhos with accuracy, f1
+
+export python "iris.py"
+export colab "iris.ipynb"

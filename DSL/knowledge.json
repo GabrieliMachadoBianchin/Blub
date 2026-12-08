@@ -1,0 +1,147 @@
+{
+  "tasks": {
+    "classification": {"label": "Classificação", "help": "Prever uma categoria (por exemplo, a espécie de uma flor)."},
+    "regression": {"label": "Regressão", "help": "Prever um número (por exemplo, o preço de uma casa)."},
+    "clustering": {"label": "Agrupamento", "help": "Encontrar grupos nos dados quando não há categorias conhecidas."}
+  },
+  "algorithms": {
+    "linear_regression": {
+      "label": "Regressão linear",
+      "tasks": ["regression"],
+      "scaling": "not_needed",
+      "min_rows": 20,
+      "params": {},
+      "learn": {
+        "summary": "Ajusta uma reta (ou um plano) que relaciona as variáveis com um valor numérico.",
+        "when": "Quando quer prever um número e a relação com as variáveis é aproximadamente linear.",
+        "caution": "É sensível a valores extremos e não serve para prever categorias."
+      }
+    },
+    "logistic_regression": {
+      "label": "Regressão logística",
+      "tasks": ["classification"],
+      "scaling": "recommended",
+      "min_rows": 30,
+      "params": {
+        "c": {"type": "float", "default": 1.0, "min": 0.0001, "max": 1000, "sklearn": "C", "help": "Inverso da regularização: valores menores dão um modelo mais simples."},
+        "max_iter": {"type": "int", "default": 1000, "min": 10, "max": 100000, "sklearn": "max_iter", "help": "Número máximo de iterações do treino."}
+      },
+      "learn": {
+        "summary": "Estima a probabilidade de cada categoria a partir de uma combinação linear das variáveis.",
+        "when": "Classificação com fronteiras relativamente simples, quando quer um modelo fácil de interpretar.",
+        "caution": "Apesar do nome, é um classificador. Funciona melhor com as variáveis normalizadas."
+      }
+    },
+    "decision_tree": {
+      "label": "Árvore de decisão",
+      "tasks": ["classification", "regression"],
+      "scaling": "not_needed",
+      "min_rows": 30,
+      "params": {
+        "max_depth": {"type": "int", "default": null, "min": 1, "max": 50, "sklearn": "max_depth", "help": "Profundidade máxima da árvore. Limitá-la evita decorar os dados de treino."}
+      },
+      "learn": {
+        "summary": "Faz uma sequência de perguntas sobre as variáveis até chegar a uma previsão.",
+        "when": "Quando quer um modelo que consiga explicar passo a passo, ou tem variáveis em escalas muito diferentes.",
+        "caution": "Sem limite de profundidade tende a decorar os dados (overfitting)."
+      }
+    },
+    "random_forest": {
+      "label": "Random Forest",
+      "tasks": ["classification", "regression"],
+      "scaling": "not_needed",
+      "min_rows": 50,
+      "params": {
+        "trees": {"type": "int", "default": 100, "min": 1, "max": 1000, "sklearn": "n_estimators", "help": "Número de árvores. Mais árvores costumam melhorar o resultado, mas demoram mais."},
+        "max_depth": {"type": "int", "default": null, "min": 1, "max": 50, "sklearn": "max_depth", "help": "Profundidade máxima de cada árvore."}
+      },
+      "learn": {
+        "summary": "Treina muitas árvores de decisão e combina as suas respostas.",
+        "when": "Um bom ponto de partida para classificação e regressão com dados em tabela.",
+        "caution": "Com poucos exemplos pode não compensar a sua complexidade; é mais difícil de interpretar do que uma só árvore."
+      }
+    },
+    "knn": {
+      "label": "K-vizinhos mais próximos (KNN)",
+      "tasks": ["classification", "regression"],
+      "scaling": "required",
+      "min_rows": 30,
+      "params": {
+        "k": {"type": "int", "default": 5, "min": 1, "max": 100, "sklearn": "n_neighbors", "help": "Número de vizinhos consultados para decidir a previsão."}
+      },
+      "learn": {
+        "summary": "Prevê com base nos exemplos de treino mais parecidos com o novo exemplo.",
+        "when": "Conjuntos de dados pequenos ou médios, com poucas variáveis.",
+        "caution": "Usa distâncias, por isso exige as variáveis normalizadas e fica lento com muitos dados."
+      }
+    },
+    "svm": {
+      "label": "Máquina de vetores de suporte (SVM)",
+      "tasks": ["classification"],
+      "scaling": "required",
+      "min_rows": 30,
+      "params": {
+        "kernel": {"type": "string", "default": "rbf", "choices": ["rbf", "linear", "poly", "sigmoid"], "sklearn": "kernel", "help": "Forma da fronteira entre classes. 'linear' é a mais simples; 'rbf' é a mais flexível."},
+        "c": {"type": "float", "default": 1.0, "min": 0.0001, "max": 1000, "sklearn": "C", "help": "Rigidez da fronteira: valores maiores aceitam menos erros no treino."}
+      },
+      "learn": {
+        "summary": "Procura a fronteira que melhor separa as classes, com a maior margem possível.",
+        "when": "Classificação com poucas ou médias quantidades de exemplos e muitas variáveis.",
+        "caution": "Exige as variáveis normalizadas e pode ser lenta com muitos exemplos."
+      }
+    },
+    "kmeans": {
+      "label": "K-means",
+      "tasks": ["clustering"],
+      "scaling": "required",
+      "min_rows": 30,
+      "needs_target": false,
+      "params": {
+        "k": {"type": "int", "default": 3, "min": 2, "max": 50, "sklearn": "n_clusters", "help": "Número de grupos a encontrar."}
+      },
+      "learn": {
+        "summary": "Divide os exemplos em k grupos, de forma que cada exemplo fique perto do centro do seu grupo.",
+        "when": "Quando quer descobrir grupos nos dados e não tem categorias conhecidas.",
+        "caution": "Tem de escolher o k. Usa distâncias, por isso exige as variáveis normalizadas e numéricas."
+      }
+    },
+    "neural_network": {
+      "label": "Rede neural",
+      "tasks": ["classification", "regression"],
+      "scaling": "recommended",
+      "min_rows": 200,
+      "params": {
+        "epochs": {"type": "int", "default": 50, "min": 1, "max": 5000, "help": "Quantas vezes a rede percorre os dados de treino."},
+        "learning_rate": {"type": "float", "default": 0.001, "min": 0.000001, "max": 1, "help": "Tamanho de cada passo de aprendizagem. Valores altos podem tornar o treino instável."},
+        "batch_size": {"type": "int", "default": 32, "min": 1, "max": 10000, "help": "Quantos exemplos são usados em cada atualização dos pesos."}
+      },
+      "learn": {
+        "summary": "Combina camadas de pequenas unidades que aprendem relações complexas entre as variáveis.",
+        "when": "Muitos exemplos e relações difíceis de descrever com modelos mais simples.",
+        "caution": "Precisa de muitos exemplos, de variáveis normalizadas e é difícil de interpretar. Em dados pequenos, modelos mais simples costumam ser melhores."
+      }
+    }
+  },
+  "metrics": {
+    "accuracy": {"label": "Exatidão (accuracy)", "tasks": ["classification"], "help": "Percentagem de previsões corretas."},
+    "precision": {"label": "Precisão", "tasks": ["classification"], "help": "Das vezes que previu uma classe, quantas estavam certas."},
+    "recall": {"label": "Cobertura (recall)", "tasks": ["classification"], "help": "De todos os exemplos de uma classe, quantos foram encontrados."},
+    "f1": {"label": "F1", "tasks": ["classification"], "help": "Equilíbrio entre precisão e cobertura."},
+    "mse": {"label": "Erro quadrático médio", "tasks": ["regression"], "help": "Média dos erros ao quadrado; penaliza muito os erros grandes."},
+    "rmse": {"label": "Raiz do erro quadrático médio", "tasks": ["regression"], "help": "Erro típico, na mesma unidade do valor previsto."},
+    "r2": {"label": "R²", "tasks": ["regression"], "help": "Quanto da variação dos dados o modelo explica (1 é o ideal)."},
+    "silhouette": {"label": "Silhueta", "tasks": ["clustering"], "help": "Quão bem separados estão os grupos (entre -1 e 1; quanto maior, melhor)."}
+  },
+  "concepts": [
+    {"id": "split", "title": "Porque separar treino e teste?", "text": "Se avaliar o modelo com os mesmos dados com que ele aprendeu, o resultado engana: ele pode ter apenas decorado os exemplos. Por isso guarda-se uma parte dos dados (teste) que o modelo nunca viu durante o treino."},
+    {"id": "scaling", "title": "Porque normalizar?", "text": "Algoritmos que medem distâncias (KNN, SVM, K-means) dão mais peso às variáveis com valores grandes. Normalizar coloca todas as variáveis numa escala comparável. A normalização é calculada só com os dados de treino, para não deixar escapar informação do teste."},
+    {"id": "missing", "title": "E os valores em falta?", "text": "Os algoritmos não aceitam células vazias. Pode preencher com a média, a mediana ou o valor mais frequente, ou remover as linhas incompletas. Remover perde dados; preencher introduz estimativas."},
+    {"id": "overfitting", "title": "O que é overfitting?", "text": "Acontece quando o modelo vai muito bem nos dados de treino e mal nos de teste, porque decorou em vez de aprender. Modelos mais simples, mais dados ou limites (como a profundidade de uma árvore) ajudam."}
+  ],
+  "quiz": [
+    {"q": "Quer prever o preço de uma casa. Que tarefa é esta?", "options": ["Classificação", "Regressão", "Agrupamento"], "answer": 1, "why": "O preço é um número, por isso é um problema de regressão."},
+    {"q": "Para que serve o conjunto de teste?", "options": ["Treinar o modelo mais depressa", "Avaliar o modelo em dados que ele nunca viu", "Preencher valores em falta"], "answer": 1, "why": "Só dados novos para o modelo dão uma avaliação honesta."},
+    {"q": "Qual destes algoritmos exige variáveis normalizadas?", "options": ["Árvore de decisão", "Random Forest", "KNN"], "answer": 2, "why": "O KNN compara distâncias entre exemplos, que dependem da escala das variáveis."},
+    {"q": "O modelo acerta 99% no treino e 60% no teste. O que provavelmente aconteceu?", "options": ["Overfitting", "Os dados estão normalizados", "O modelo é demasiado simples"], "answer": 0, "why": "Uma grande diferença entre treino e teste indica que o modelo decorou os exemplos."}
+  ]
+}

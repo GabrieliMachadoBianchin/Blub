@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt" data-theme="{{ default_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename=theme_file) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">{{ app_name }}</span>
+      <span class="brand-tag">{{ tagline }}</span>
+    </div>
+    <button id="theme-toggle" class="btn btn-quiet" type="button">Tema escuro</button>
+  </header>
+
+  <div class="layout">
+    <nav class="stepper" id="stepper" aria-label="Etapas"></nav>
+    <main class="main" id="main" tabindex="-1"></main>
+    <aside class="side">
+      <section class="panel">
+        <h2>Avisos</h2>
+        <div id="diagnostics" class="diagnostics"></div>
+      </section>
+      <section class="panel">
+        <details id="program-details">
+          <summary>Ver programa Blub</summary>
+          <p class="muted small">Gerado pelos seus cliques. Só de leitura.</p>
+          <pre id="program" class="code"></pre>
+        </details>
+      </section>
+    </aside>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

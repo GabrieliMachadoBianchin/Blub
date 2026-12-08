@@ -1,0 +1,69 @@
+/* ==========================================================================
+   TEMA DO BLUB  -  é aqui que se muda a aparência da IDE.
+
+   Basta alterar os valores abaixo (cores, tipos de letra, arredondamento,
+   espaçamento). O ficheiro style.css só define a estrutura e usa estas
+   variáveis, por isso não precisa de o editar.
+
+   Tema escuro: bloco [data-theme="dark"] mais abaixo.
+   ========================================================================== */
+
+/* Tipos de letra (Google Fonts). Para mudar, troque o link e os nomes em
+   --font-heading / --font-body / --font-mono. Sem internet, usam-se os
+   tipos de letra de reserva indicados na lista. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  /* --- cores ----------------------------------------------------------- */
+  --color-bg: #edf4f3;            /* fundo da página (água clara) */
+  --color-surface: #ffffff;       /* cartões e painéis */
+  --color-surface-alt: #e1eeec;   /* zonas secundárias, código */
+  --color-text: #0f2a3d;          /* texto principal */
+  --color-muted: #566f80;         /* texto secundário */
+  --color-line: #c6dad8;          /* linhas e contornos */
+  --color-primary: #0b7a8a;       /* ações principais */
+  --color-primary-text: #ffffff;  /* texto sobre a cor primária */
+  --color-accent: #f4c84b;        /* destaque (etapa atual, bolhas) */
+  --color-accent-text: #3a2c00;
+  --color-ok: #1b7f57;            /* compatível / sucesso */
+  --color-warn: #a86a0a;          /* aviso */
+  --color-error: #bd3b2e;         /* erro / incompatível */
+  --color-info: #2a68a8;          /* informação */
+
+  /* --- tipos de letra --------------------------------------------------- */
+  --font-heading: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --font-size-base: 1rem;
+  --line-height-base: 1.55;
+
+  /* --- forma e espaço --------------------------------------------------- */
+  --radius: 14px;                 /* cartões */
+  --radius-small: 8px;            /* botões, campos */
+  --space: 1rem;                  /* unidade de espaçamento */
+  --border-width: 1px;
+  --shadow: 0 1px 2px rgba(15, 42, 61, 0.06), 0 6px 18px rgba(15, 42, 61, 0.06);
+
+  /* --- estrutura -------------------------------------------------------- */
+  --sidebar-width: 15rem;         /* coluna das etapas */
+  --aside-width: 21rem;           /* coluna de avisos e programa */
+  --content-max-width: 46rem;     /* largura do texto principal */
+}
+
+[data-theme="dark"] {
+  --color-bg: #0b1e2b;
+  --color-surface: #12303f;
+  --color-surface-alt: #0e2634;
+  --color-text: #e4f1f0;
+  --color-muted: #94afbc;
+  --color-line: #264a5b;
+  --color-primary: #3fc1cf;
+  --color-primary-text: #04202a;
+  --color-accent: #f4c84b;
+  --color-accent-text: #3a2c00;
+  --color-ok: #4cc58f;
+  --color-warn: #e3a850;
+  --color-error: #f0786b;
+  --color-info: #6fb0ee;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+}

@@ -1,0 +1,57 @@
+// Gramática da linguagem Blub (Lark, parser LALR(1)).
+// Um programa é uma sequência de declarações que descrevem um pipeline de ML.
+
+start: statement+
+
+?statement: dataset | preprocess | model | train | evaluate | export
+
+// --- dados --------------------------------------------------------------
+dataset: "dataset" ID "from" STRING "{" ds_prop* "}"
+?ds_prop: target | task | features
+target: "target" ":" col
+task: "task" ":" TASK_TYPE
+features: "features" ":" "[" col ("," col)* "]"
+// nome de coluna: identificador simples ou texto entre aspas (ex.: "Sepal Length")
+?col: ID | STRING
+TASK_TYPE: "classification" | "regression" | "clustering"
+
+// --- pré-processamento --------------------------------------------------
+preprocess: "preprocess" "{" prep_op* "}"
+?prep_op: fill_missing | normalize | encode | split
+fill_missing: "fill_missing" scope "with" FILL_METHOD
+normalize: "normalize" scope
+encode: "encode" "categorical"
+split: "split" "train" FLOAT "test" FLOAT ("seed" INT)?
+scope: "all" -> scope_all
+     | "numeric" -> scope_numeric
+     | col -> scope_column
+FILL_METHOD: "mean" | "median" | "mode" | "drop"
+
+// --- modelo -------------------------------------------------------------
+model: "model" ID "=" ALGORITHM "{" param* "}"
+ALGORITHM: "linear_regression" | "logistic_regression"
+         | "decision_tree" | "random_forest" | "knn"
+         | "svm" | "kmeans" | "neural_network"
+?param: setting | layer
+setting: ID ":" value
+layer: "layer" "dense" INT "activation" ACTIVATION
+ACTIVATION: "relu" | "sigmoid" | "tanh" | "softmax" | "linear"
+?value: INT | FLOAT | STRING | BOOL
+
+// --- treino, avaliação e exportação -------------------------------------
+train: "train" ID
+evaluate: "evaluate" ID "with" METRIC ("," METRIC)*
+METRIC: "accuracy" | "precision" | "recall" | "f1"
+      | "mse" | "rmse" | "r2" | "silhouette"
+export: "export" EXPORT_FMT STRING
+EXPORT_FMT: "python" | "colab"
+
+// --- terminais básicos --------------------------------------------------
+BOOL: "true" | "false"
+ID: /[A-Za-z_][A-Za-z_0-9]*/
+INT: /\d+/
+FLOAT.2: /\d+\.\d+/
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS
+%ignore /#[^\n]*/
