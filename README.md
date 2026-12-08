@@ -205,7 +205,7 @@ Abra **http://127.0.0.1:5000** no navegador. Para parar, use `Ctrl+C` no termina
 
 ### O ecrã
 
-- **Coluna da esquerda:** as 6 etapas. Pode saltar entre elas a qualquer momento; as etapas concluídas ficam assinaladas com ✓.
+- **Coluna da esquerda:** as 6 etapas. Pode saltar entre elas a qualquer momento, as etapas concluídas ficam assinaladas com ✓.
 - **Centro:** o conteúdo da etapa atual.
 - **Coluna da direita:**
   - **Avisos**: a validação em tempo real. Erros (bloqueiam a exportação), avisos e dicas, com a linha do programa e uma sugestão.
@@ -225,7 +225,7 @@ Leia os conceitos (treino/teste, normalização, valores em falta, *overfitting*
    - *Regressão*: prever um número.
    - *Agrupamento*: encontrar grupos sem categorias conhecidas.
 
-   O Blub sugere uma tarefa com base na última coluna; confirme ou altere.
+   O Blub sugere uma tarefa com base na última coluna, confirme ou altere.
 4. Em classificação e regressão, escolha a **coluna a prever (alvo)**.
 5. (Opcional) Abra **Variáveis de entrada** para desmarcar colunas que não devem ser usadas (por exemplo, identificadores).
 
@@ -240,13 +240,13 @@ As opções vêm pré-preenchidas com sugestões baseadas nos seus dados.
 
 ### Etapa 4: Modelo
 
-1. Cada algoritmo aparece como um cartão com um ponto: **verde** (compatível), **amarelo** (precisa de atenção, por exemplo exige normalização) ou **vermelho** (não serve para a tarefa; fica desativado). Leia os motivos no cartão.
+1. Cada algoritmo aparece como um cartão com um ponto: **verde** (compatível), **amarelo** (precisa de atenção, por exemplo exige normalização) ou **vermelho** (não serve para a tarefa, fica desativado). Leia os motivos no cartão.
 2. Clique num cartão para **adicionar** o modelo. Pode adicionar vários, para os comparar.
 3. Em **Modelos escolhidos**, ajuste o nome e os parâmetros (cada um tem uma explicação). Nas **redes neurais**, use *Adicionar camada* e *Remover* para definir as camadas e as ativações.
 
 ### Etapa 5: Treino e avaliação
 
-Escolha quais os modelos a treinar e que **métricas** usar (só aparecem as que fazem sentido para a sua tarefa; cada uma tem uma explicação).
+Escolha quais os modelos a treinar e que **métricas** usar (só aparecem as que fazem sentido para a sua tarefa, cada uma tem uma explicação).
 
 ### Etapa 6: Exportar
 
@@ -286,7 +286,7 @@ Um programa Blub é uma sequência de declarações. Não tem ciclos nem condici
 | `kmeans` | agrupamento | `k` |
 | `neural_network` | classificação, regressão | `epochs`, `learning_rate`, `batch_size` e camadas `layer dense N activation relu` |
 
-**Métricas:** `accuracy`, `precision`, `recall`, `f1` (classificação); `mse`, `rmse`, `r2` (regressão); `silhouette` (agrupamento).
+**Métricas:** `accuracy`, `precision`, `recall`, `f1` (classificação), `mse`, `rmse`, `r2` (regressão), `silhouette` (agrupamento).
 
 Nomes de colunas com espaços ou acentos escrevem-se entre aspas (`target: "Sepal Length"`). Comentários começam com `#`.
 
@@ -296,7 +296,7 @@ A gramática formal (Lark) está em [`DSL/blub.lark`](DSL/blub.lark).
 
 ## Como funciona o `blub.py`
 
-[`DSL/blub.py`](DSL/blub.py) é o coração do projeto. É usado **tanto pela linha de comandos como pela IDE**, o que garante que ambas geram exatamente o mesmo código. Está organizado em secções, na ordem em que o programa é processado.
+[`DSL/blub.py`](DSL/blub.py) é o coração do projeto. É usado **tanto pela linha de comandos como pela IDE**, o que garante que ambas geram exatamente o mesmo código. Está organizado em seções, na ordem em que o programa é processado.
 
 ### Visão geral: o que chama o quê
 
@@ -327,7 +327,7 @@ Bundle (imports + blocos de código + exports)
 
 A função `translate(source, profile)` encadeia estes três passos e devolve um objeto `Result` (`ok`, `diagnostics`, `python`, `notebook`, `exports`). É a **única função** de que a IDE e a CLI precisam para traduzir um programa.
 
-### Secção a secção
+### Seção a seção
 
 **1. AST (dataclasses).** `Dataset`, `Preprocess` (com `FillMissing`, `Normalize`, `Encode`, `Split`), `Model` (com `Setting` e `Layer`), `Train`, `Evaluate`, `Export` e `Program`. Cada nó guarda a `line` do texto de origem, usada nas mensagens de erro.
 
@@ -338,9 +338,9 @@ A função `translate(source, profile)` encadeia estes três passos e devolve um
 **4. Perfil do dataset.** `profile_csv_text()` / `profile_csv()` lêem o CSV e calculam, por coluna, o tipo (`numeric` ou `categorical`), os valores em falta e os valores diferentes, além do número de linhas e de uma pré-visualização. É o que permite validar a compatibilidade com os dados.
 
 **5. Analisador semântico (`analyze`).** Percorre a AST e devolve uma lista de `Diagnostic`. Verifica, entre outras coisas:
-  - estrutura do programa (um só `dataset`, o primeiro; um só `preprocess`; um só `split`);
+  - estrutura do programa (um só `dataset`, o primeiro, um só `preprocess`, um só `split`);
   - dataset: tarefa e alvo existentes e coerentes com o tipo da coluna;
-  - pré-processamento: colunas existentes e numéricas; divisão treino/teste que soma 1;
+  - pré-processamento: colunas existentes e numéricas, divisão treino/teste que soma 1;
   - modelos: algoritmo compatível com a tarefa, parâmetros válidos (tipo, intervalo, escolhas), camadas da rede neural coerentes com o número de classes;
   - dados: valores em falta sem tratamento, categorias sem `encode`, falta de normalização, poucos exemplos;
   - ordem: `train` antes de `evaluate`, métricas compatíveis com a tarefa, extensões dos `export`.
@@ -411,9 +411,9 @@ Blub/
 - A IDE **exporta** ficheiros `.blub`, mas ainda não os reabre (a leitura está disponível na linha de comandos).
 - Um *dataset*, um bloco `preprocess` e uma divisão treino/teste por programa.
 - A normalização usa `StandardScaler` (média 0, desvio-padrão 1), calculado só com o treino.
-- `fill_missing` só trata colunas numéricas; as categorias tratam-se com `encode categorical`.
+- `fill_missing` só trata colunas numéricas, as categorias tratam-se com `encode categorical`.
 - Só dados em tabela (CSV). Não há suporte para imagens, texto ou séries temporais.
-- As fontes vêm do Google Fonts; sem internet usam-se fontes de reserva.
+- As fontes vêm do Google Fonts, sem internet usam-se fontes de reserva.
 
 ---
 
