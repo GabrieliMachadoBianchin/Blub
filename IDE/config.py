@@ -1,7 +1,7 @@
-"""Configuração da IDE Blub. Altere aqui o nome, os textos e o tema por omissão."""
+"""Configuração da IDE Blub."""
 
 APP_NAME = "Blub"
-TAGLINE = "Aprendizagem automática sem escrever código"
+TAGLINE = "Machine Learning sem escrever código"
 
 # Ficheiro de tema (dentro de static/). Para mudar a aparência, edite este
 # ficheiro ou crie outro e indique aqui o caminho.
